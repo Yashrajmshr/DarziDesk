@@ -4,6 +4,10 @@ services:
     runtime: static
     buildCommand: pnpm install && pnpm build
     staticPublishPath: ./dist
+    headers:
+      - path: /manifest.webmanifest
+        name: Content-Type
+        value: application/manifest+json
     routes:
       - type: rewrite
         source: /*
