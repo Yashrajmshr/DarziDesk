@@ -1,0 +1,114 @@
+/* ==========================================================================
+   DarziDesk — Base Print Stylesheet
+   Supports A4, A5, 80mm thermal, 58mm thermal, and label sheets.
+   Menus, navbars, action bars, and buttons carrying .no-print are hidden.
+   Long tables repeat <thead> on each printed page.
+   ========================================================================== */
+
+@media print {
+  html,
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 12px;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print,
+  nav,
+  aside,
+  header.app-header {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+    width: 100% !important;
+  }
+
+  .print-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  /* Repeat table headers cleanly across pages */
+  table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    page-break-inside: auto;
+  }
+
+  thead {
+    display: table-header-group;
+  }
+
+  tfoot {
+    display: table-footer-group;
+  }
+
+  tr {
+    page-break-inside: avoid;
+    page-break-after: auto;
+  }
+
+  .print-avoid-break {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+
+  .print-page-break {
+    page-break-before: always;
+    break-before: page;
+  }
+}
+
+.print-only {
+  display: none;
+}
+
+/* Preview sheet dimensions for on-screen print preview modals */
+.print-size-a4 {
+  width: 210mm;
+  min-height: 297mm;
+  padding: 12mm;
+}
+
+.print-size-a5 {
+  width: 148mm;
+  min-height: 210mm;
+  padding: 8mm;
+}
+
+.print-size-80mm {
+  width: 80mm;
+  padding: 4mm;
+  font-size: 11px;
+}
+
+.print-size-58mm {
+  width: 58mm;
+  padding: 3mm;
+  font-size: 10px;
+}
+
+.print-size-label {
+  width: 100mm;
+  padding: 4mm;
+}
+
+@page {
+  margin: 10mm;
+}

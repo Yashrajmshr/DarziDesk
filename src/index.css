@@ -1,0 +1,982 @@
+@import "tailwindcss";
+@import "./lib/print.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-background: var(--bg);
+  --color-foreground: var(--fg);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-fg);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-fg);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-fg);
+  --color-brass: var(--brass);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-fg);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-fg);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-fg);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-fg);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-fg);
+  --color-sidebar-border: var(--sidebar-border);
+  --font-display: var(--theme-font-display);
+  --font-sans: var(--theme-font-sans);
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --radius-sm: 0.375rem;
+  --radius-md: 0.5rem;
+  --radius-lg: var(--theme-radius-btn);
+  --radius-xl: var(--theme-radius-card);
+}
+
+/* =============================================================================
+   1. SAVILE SPRUCE (Default) — Fraunces + Plus Jakarta Sans, warm linen art
+   ============================================================================= */
+:root,
+:root[data-theme="spruce"] {
+  --bg: #f5f3ee;
+  --fg: #142020;
+  --card: #fdfcfa;
+  --card-translucent: rgba(253, 252, 250, 0.88);
+  --card-fg: #142020;
+  --popover: #fdfcfa;
+  --popover-fg: #142020;
+  --primary: #0b5d56;
+  --primary-fg: #f8faf9;
+  --brass: #a8823c;
+  --secondary: #ece8df;
+  --secondary-fg: #1c2b2a;
+  --muted: #efece5;
+  --muted-fg: #526160;
+  --accent: #e6f2f0;
+  --accent-fg: #0b5d56;
+  --destructive: #be2d2d;
+  --destructive-fg: #ffffff;
+  --border: #dfd9cd;
+  --input: #cfc8b9;
+  --ring: #0b5d56;
+  --sidebar: rgba(250, 248, 244, 0.9);
+  --sidebar-fg: #182625;
+  --sidebar-border: #e2dcd0;
+  --hero-from: rgba(7, 61, 56, 0.88);
+  --hero-mid: rgba(11, 93, 86, 0.8);
+  --hero-to: rgba(8, 51, 48, 0.92);
+  --hero-glow: rgba(45, 212, 191, 0.18);
+  --theme-font-display: "Fraunces", ui-serif, Georgia, serif;
+  --theme-font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --theme-radius-card: 1rem;
+  --theme-radius-btn: 0.625rem;
+  --theme-bg-image: url("/themes/spruce-bg.jpg");
+  --canvas-scrim: rgba(245, 243, 238, 0.44);
+  --bg-opacity: 0.96;
+  --card-translucent: rgba(253, 252, 250, 0.8);
+  --sidebar: rgba(250, 248, 244, 0.82);
+}
+
+.dark,
+.dark[data-theme="spruce"] {
+  --bg: #0c1414;
+  --fg: #edf2f1;
+  --card: #121c1c;
+  --card-translucent: rgba(18, 28, 28, 0.86);
+  --card-fg: #edf2f1;
+  --popover: #162222;
+  --popover-fg: #edf2f1;
+  --primary: #2dd4bf;
+  --primary-fg: #042420;
+  --brass: #d4b26a;
+  --secondary: #1b2828;
+  --secondary-fg: #e2eceb;
+  --muted: #172323;
+  --muted-fg: #8fa3a1;
+  --accent: #10302d;
+  --accent-fg: #5eead4;
+  --destructive: #ef5350;
+  --destructive-fg: #ffffff;
+  --border: #223333;
+  --input: #2c4141;
+  --ring: #2dd4bf;
+  --sidebar: rgba(14, 23, 23, 0.9);
+  --sidebar-fg: #e2eceb;
+  --sidebar-border: #1e2d2d;
+  --hero-from: rgba(6, 47, 43, 0.9);
+  --hero-mid: rgba(11, 81, 75, 0.82);
+  --hero-to: rgba(7, 38, 36, 0.94);
+  --hero-glow: rgba(45, 212, 191, 0.16);
+  --canvas-scrim: rgba(12, 20, 20, 0.56);
+  --bg-opacity: 0.88;
+  --card-translucent: rgba(18, 28, 28, 0.78);
+  --sidebar: rgba(14, 23, 23, 0.82);
+}
+
+/* =============================================================================
+   2. ROYAL INDIGO — Playfair Display + Manrope, worsted navy wool art
+   ============================================================================= */
+:root[data-theme="indigo"] {
+  --bg: #f4f6f9;
+  --fg: #141e2c;
+  --card: #ffffff;
+  --card-translucent: rgba(255, 255, 255, 0.88);
+  --card-fg: #141e2c;
+  --popover: #ffffff;
+  --popover-fg: #141e2c;
+  --primary: #1d3b66;
+  --primary-fg: #f8fafc;
+  --brass: #b08b46;
+  --secondary: #e8edf4;
+  --secondary-fg: #1e2c40;
+  --muted: #ecf0f6;
+  --muted-fg: #516176;
+  --accent: #e8eef7;
+  --accent-fg: #1d3b66;
+  --destructive: #be2d2d;
+  --destructive-fg: #ffffff;
+  --border: #d8e0eb;
+  --input: #c6d0df;
+  --ring: #1d3b66;
+  --sidebar: rgba(250, 251, 253, 0.9);
+  --sidebar-fg: #192536;
+  --sidebar-border: #dde4ee;
+  --hero-from: rgba(15, 36, 66, 0.88);
+  --hero-mid: rgba(29, 59, 102, 0.8);
+  --hero-to: rgba(16, 32, 54, 0.92);
+  --hero-glow: rgba(96, 165, 250, 0.2);
+  --theme-font-display: "Playfair Display", ui-serif, Georgia, serif;
+  --theme-font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --theme-radius-card: 0.75rem;
+  --theme-radius-btn: 0.5rem;
+  --theme-bg-image: url("/themes/indigo-bg.jpg");
+  --canvas-scrim: rgba(244, 246, 249, 0.44);
+  --bg-opacity: 0.95;
+}
+
+.dark[data-theme="indigo"] {
+  --bg: #0c121b;
+  --fg: #edf2f8;
+  --card: #121a26;
+  --card-translucent: rgba(18, 26, 38, 0.86);
+  --card-fg: #edf2f8;
+  --popover: #172130;
+  --popover-fg: #edf2f8;
+  --primary: #60a5fa;
+  --primary-fg: #081a30;
+  --brass: #d9b974;
+  --secondary: #1b2636;
+  --secondary-fg: #e2e8f0;
+  --muted: #16202e;
+  --muted-fg: #8fa1b8;
+  --accent: #142740;
+  --accent-fg: #93c5fd;
+  --destructive: #ef5350;
+  --destructive-fg: #ffffff;
+  --border: #233144;
+  --input: #2d3f57;
+  --ring: #60a5fa;
+  --sidebar: rgba(14, 21, 31, 0.9);
+  --sidebar-fg: #e2e8f0;
+  --sidebar-border: #1e2a3b;
+  --hero-from: rgba(13, 29, 51, 0.9);
+  --hero-mid: rgba(26, 53, 92, 0.82);
+  --hero-to: rgba(11, 22, 38, 0.94);
+  --hero-glow: rgba(96, 165, 250, 0.16);
+  --canvas-scrim: rgba(12, 18, 27, 0.56);
+  --bg-opacity: 0.88;
+}
+
+/* =============================================================================
+   3. HERITAGE BURGUNDY — Cormorant Garamond + DM Sans, couture velvet art
+   ============================================================================= */
+:root[data-theme="burgundy"] {
+  --bg: #f7f3f2;
+  --fg: #24171a;
+  --card: #fffdfd;
+  --card-translucent: rgba(255, 253, 253, 0.88);
+  --card-fg: #24171a;
+  --popover: #fffdfd;
+  --popover-fg: #24171a;
+  --primary: #732638;
+  --primary-fg: #fdf9f9;
+  --brass: #b08844;
+  --secondary: #efe7e5;
+  --secondary-fg: #311d21;
+  --muted: #f2ebe9;
+  --muted-fg: #6a5358;
+  --accent: #f6eaed;
+  --accent-fg: #732638;
+  --destructive: #c02828;
+  --destructive-fg: #ffffff;
+  --border: #e3d6d4;
+  --input: #d3c2bf;
+  --ring: #732638;
+  --sidebar: rgba(251, 248, 247, 0.9);
+  --sidebar-fg: #2a1b1e;
+  --sidebar-border: #e6dad8;
+  --hero-from: rgba(72, 20, 33, 0.88);
+  --hero-mid: rgba(115, 38, 56, 0.8);
+  --hero-to: rgba(59, 16, 27, 0.92);
+  --hero-glow: rgba(244, 114, 142, 0.18);
+  --theme-font-display: "Cormorant Garamond", ui-serif, Georgia, serif;
+  --theme-font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --theme-radius-card: 1.25rem;
+  --theme-radius-btn: 0.75rem;
+  --theme-bg-image: url("/themes/burgundy-bg.jpg");
+  --canvas-scrim: rgba(247, 243, 242, 0.36);
+  --bg-opacity: 0.98;
+}
+
+.dark[data-theme="burgundy"] {
+  --bg: #160e10;
+  --fg: #f4ecee;
+  --card: #201518;
+  --card-translucent: rgba(32, 21, 24, 0.86);
+  --card-fg: #f4ecee;
+  --popover: #26191d;
+  --popover-fg: #f4ecee;
+  --primary: #f08ca0;
+  --primary-fg: #2b0a12;
+  --brass: #d8b56c;
+  --secondary: #2b1d21;
+  --secondary-fg: #f0e3e6;
+  --muted: #26191d;
+  --muted-fg: #b2999f;
+  --accent: #3d1822;
+  --accent-fg: #f8b4c2;
+  --destructive: #f05a5a;
+  --destructive-fg: #ffffff;
+  --border: #38252a;
+  --input: #472f35;
+  --ring: #f08ca0;
+  --sidebar: rgba(26, 17, 19, 0.9);
+  --sidebar-fg: #efe3e5;
+  --sidebar-border: #2e1e22;
+  --hero-from: rgba(54, 15, 25, 0.9);
+  --hero-mid: rgba(94, 29, 44, 0.82);
+  --hero-to: rgba(41, 11, 18, 0.94);
+  --hero-glow: rgba(240, 140, 160, 0.16);
+  --canvas-scrim: rgba(22, 14, 16, 0.54);
+  --bg-opacity: 0.88;
+}
+
+/* =============================================================================
+   4. MINIMAL CHARCOAL — Space Grotesk + Inter, architectural studio art
+   ============================================================================= */
+:root[data-theme="charcoal"] {
+  --bg: #f4f4f2;
+  --fg: #181c20;
+  --card: #ffffff;
+  --card-translucent: rgba(255, 255, 255, 0.9);
+  --card-fg: #181c20;
+  --popover: #ffffff;
+  --popover-fg: #181c20;
+  --primary: #242b33;
+  --primary-fg: #f8f9fa;
+  --brass: #8d795a;
+  --secondary: #e8e9e6;
+  --secondary-fg: #22272d;
+  --muted: #ecece9;
+  --muted-fg: #5c636b;
+  --accent: #eceee9;
+  --accent-fg: #242b33;
+  --destructive: #be2d2d;
+  --destructive-fg: #ffffff;
+  --border: #dcdcd7;
+  --input: #c9c9c2;
+  --ring: #242b33;
+  --sidebar: rgba(250, 250, 248, 0.92);
+  --sidebar-fg: #1d2228;
+  --sidebar-border: #e1e1dc;
+  --hero-from: rgba(20, 24, 29, 0.88);
+  --hero-mid: rgba(39, 48, 58, 0.8);
+  --hero-to: rgba(17, 20, 23, 0.92);
+  --hero-glow: rgba(203, 185, 150, 0.16);
+  --theme-font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --theme-font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --theme-radius-card: 0.5rem;
+  --theme-radius-btn: 0.375rem;
+  --theme-bg-image: url("/themes/charcoal-bg.jpg");
+  --canvas-scrim: rgba(244, 244, 242, 0.42);
+  --bg-opacity: 0.96;
+}
+
+.dark[data-theme="charcoal"] {
+  --bg: #101214;
+  --fg: #f0f2f4;
+  --card: #171a1e;
+  --card-translucent: rgba(23, 26, 30, 0.88);
+  --card-fg: #f0f2f4;
+  --popover: #1d2126;
+  --popover-fg: #f0f2f4;
+  --primary: #e2e6ea;
+  --primary-fg: #121518;
+  --brass: #c9b28a;
+  --secondary: #22272c;
+  --secondary-fg: #e5e8ec;
+  --muted: #1e2227;
+  --muted-fg: #9aa2ac;
+  --accent: #272d34;
+  --accent-fg: #f1f4f7;
+  --destructive: #ef5350;
+  --destructive-fg: #ffffff;
+  --border: #2c3138;
+  --input: #383f48;
+  --ring: #d2d7dd;
+  --sidebar: rgba(19, 22, 25, 0.92);
+  --sidebar-fg: #e6eaee;
+  --sidebar-border: #242930;
+  --hero-from: rgba(16, 19, 23, 0.9);
+  --hero-mid: rgba(32, 39, 47, 0.82);
+  --hero-to: rgba(13, 15, 18, 0.94);
+  --hero-glow: rgba(201, 178, 138, 0.14);
+  --canvas-scrim: rgba(16, 18, 20, 0.58);
+  --bg-opacity: 0.85;
+}
+
+/* =============================================================================
+   5. ZARI EMERALD — Libre Baskerville + Outfit, Banarasi silk zari art
+   ============================================================================= */
+:root[data-theme="emerald"] {
+  --bg: #f5f6f1;
+  --fg: #13211b;
+  --card: #fdfefb;
+  --card-translucent: rgba(253, 254, 251, 0.88);
+  --card-fg: #13211b;
+  --popover: #fdfefb;
+  --popover-fg: #13211b;
+  --primary: #115a3f;
+  --primary-fg: #f7fbf9;
+  --brass: #b88a2e;
+  --secondary: #e9ede3;
+  --secondary-fg: #1b2e26;
+  --muted: #edf0e8;
+  --muted-fg: #4e6359;
+  --accent: #e5f3ec;
+  --accent-fg: #115a3f;
+  --destructive: #be2d2d;
+  --destructive-fg: #ffffff;
+  --border: #d9dfd3;
+  --input: #c6cebe;
+  --ring: #115a3f;
+  --sidebar: rgba(249, 251, 247, 0.9);
+  --sidebar-fg: #172720;
+  --sidebar-border: #dee3d8;
+  --hero-from: rgba(10, 60, 41, 0.88);
+  --hero-mid: rgba(17, 90, 63, 0.8);
+  --hero-to: rgba(8, 45, 32, 0.92);
+  --hero-glow: rgba(52, 211, 153, 0.18);
+  --theme-font-display: "Libre Baskerville", ui-serif, Georgia, serif;
+  --theme-font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --theme-radius-card: 1.125rem;
+  --theme-radius-btn: 0.625rem;
+  --theme-bg-image: url("/themes/emerald-bg.jpg");
+  --canvas-scrim: rgba(245, 246, 241, 0.42);
+  --bg-opacity: 0.96;
+}
+
+.dark[data-theme="emerald"] {
+  --bg: #0b1410;
+  --fg: #edf4f0;
+  --card: #111d18;
+  --card-translucent: rgba(17, 29, 24, 0.86);
+  --card-fg: #edf4f0;
+  --popover: #16241e;
+  --popover-fg: #edf4f0;
+  --primary: #34d399;
+  --primary-fg: #052619;
+  --brass: #dbb45e;
+  --secondary: #1a2a22;
+  --secondary-fg: #e1efe8;
+  --muted: #16241d;
+  --muted-fg: #8fa69b;
+  --accent: #103224;
+  --accent-fg: #6ee7b7;
+  --destructive: #ef5350;
+  --destructive-fg: #ffffff;
+  --border: #21362c;
+  --input: #2c463a;
+  --ring: #34d399;
+  --sidebar: rgba(14, 24, 19, 0.9);
+  --sidebar-fg: #e1efe8;
+  --sidebar-border: #1d2f27;
+  --hero-from: rgba(7, 44, 30, 0.9);
+  --hero-mid: rgba(15, 78, 55, 0.82);
+  --hero-to: rgba(6, 33, 23, 0.94);
+  --hero-glow: rgba(52, 211, 153, 0.15);
+  --canvas-scrim: rgba(11, 20, 16, 0.56);
+  --bg-opacity: 0.88;
+}
+
+/* =============================================================================
+   6. SAFFRON ATELIER — Yeseva One + Rubik, ivory khadi & festive terracotta
+   ============================================================================= */
+:root[data-theme="saffron"] {
+  --bg: #f9f5ee;
+  --fg: #261912;
+  --card: #fffdf9;
+  --card-translucent: rgba(255, 253, 249, 0.88);
+  --card-fg: #261912;
+  --popover: #fffdf9;
+  --popover-fg: #261912;
+  --primary: #9a3f1a;
+  --primary-fg: #fffaf5;
+  --brass: #c29132;
+  --secondary: #f2e8da;
+  --secondary-fg: #342116;
+  --muted: #f4ece0;
+  --muted-fg: #6b5344;
+  --accent: #fbf0e8;
+  --accent-fg: #9a3f1a;
+  --destructive: #c02626;
+  --destructive-fg: #ffffff;
+  --border: #e5d8c8;
+  --input: #d5c3ae;
+  --ring: #9a3f1a;
+  --sidebar: rgba(253, 249, 243, 0.9);
+  --sidebar-fg: #2b1c14;
+  --sidebar-border: #e6dacb;
+  --hero-from: rgba(94, 34, 12, 0.88);
+  --hero-mid: rgba(154, 63, 26, 0.8);
+  --hero-to: rgba(66, 25, 10, 0.92);
+  --hero-glow: rgba(245, 158, 98, 0.22);
+  --theme-font-display: "Yeseva One", ui-serif, Georgia, serif;
+  --theme-font-sans: "Rubik", ui-sans-serif, system-ui, sans-serif;
+  --theme-radius-card: 1.125rem;
+  --theme-radius-btn: 0.75rem;
+  --theme-bg-image: url("/themes/saffron-bg.jpg");
+  --canvas-scrim: rgba(249, 245, 238, 0.38);
+  --bg-opacity: 0.98;
+}
+
+.dark[data-theme="saffron"] {
+  --bg: #17100c;
+  --fg: #f7efe8;
+  --card: #211711;
+  --card-translucent: rgba(33, 23, 17, 0.86);
+  --card-fg: #f7efe8;
+  --popover: #271b14;
+  --popover-fg: #f7efe8;
+  --primary: #f59e62;
+  --primary-fg: #2b1105;
+  --brass: #e0b85a;
+  --secondary: #2e2018;
+  --secondary-fg: #f2e5d9;
+  --muted: #291d16;
+  --muted-fg: #b89e8c;
+  --accent: #3d2113;
+  --accent-fg: #fbc298;
+  --destructive: #f05a5a;
+  --destructive-fg: #ffffff;
+  --border: #3a291f;
+  --input: #4a3528;
+  --ring: #f59e62;
+  --sidebar: rgba(27, 19, 14, 0.9);
+  --sidebar-fg: #f2e6dc;
+  --sidebar-border: #30221a;
+  --hero-from: rgba(68, 25, 9, 0.9);
+  --hero-mid: rgba(118, 46, 19, 0.82);
+  --hero-to: rgba(46, 17, 7, 0.94);
+  --hero-glow: rgba(245, 158, 98, 0.18);
+  --canvas-scrim: rgba(23, 16, 12, 0.54);
+  --bg-opacity: 0.88;
+}
+
+/* =============================================================================
+   7. ROYAL PLUM — Bodoni Moda + Sora, misty silk & imperial aubergine
+   ============================================================================= */
+:root[data-theme="plum"] {
+  --bg: #f6f4f7;
+  --fg: #1f1724;
+  --card: #fdfcfe;
+  --card-translucent: rgba(253, 252, 254, 0.88);
+  --card-fg: #1f1724;
+  --popover: #fdfcfe;
+  --popover-fg: #1f1724;
+  --primary: #532a5c;
+  --primary-fg: #fcf9fd;
+  --brass: #b88473;
+  --secondary: #ede8f0;
+  --secondary-fg: #2b1f31;
+  --muted: #f0ecf3;
+  --muted-fg: #63556b;
+  --accent: #f4ecf7;
+  --accent-fg: #532a5c;
+  --destructive: #c02636;
+  --destructive-fg: #ffffff;
+  --border: #dfd8e3;
+  --input: #cec4d4;
+  --ring: #532a5c;
+  --sidebar: rgba(250, 248, 251, 0.9);
+  --sidebar-fg: #261c2c;
+  --sidebar-border: #e1dbe5;
+  --hero-from: rgba(51, 22, 58, 0.9);
+  --hero-mid: rgba(83, 42, 92, 0.82);
+  --hero-to: rgba(38, 16, 44, 0.94);
+  --hero-glow: rgba(216, 166, 232, 0.2);
+  --theme-font-display: "Bodoni Moda", ui-serif, Georgia, serif;
+  --theme-font-sans: "Sora", ui-sans-serif, system-ui, sans-serif;
+  --theme-radius-card: 1.125rem;
+  --theme-radius-btn: 0.625rem;
+  --theme-bg-image: url("/themes/plum-bg.jpg");
+  --canvas-scrim: rgba(246, 244, 247, 0.36);
+  --bg-opacity: 0.98;
+}
+
+.dark[data-theme="plum"] {
+  --bg: #130e16;
+  --fg: #f3eef5;
+  --card: #1c1520;
+  --card-translucent: rgba(28, 21, 32, 0.86);
+  --card-fg: #f3eef5;
+  --popover: #221a27;
+  --popover-fg: #f3eef5;
+  --primary: #d8a6e8;
+  --primary-fg: #240c2b;
+  --brass: #d4a393;
+  --secondary: #281e2d;
+  --secondary-fg: #ede5f1;
+  --muted: #241b29;
+  --muted-fg: #ab9bb3;
+  --accent: #341d3b;
+  --accent-fg: #e7c4f2;
+  --destructive: #f05a68;
+  --destructive-fg: #ffffff;
+  --border: #34273b;
+  --input: #43334b;
+  --ring: #d8a6e8;
+  --sidebar: rgba(22, 16, 26, 0.9);
+  --sidebar-fg: #eee6f2;
+  --sidebar-border: #2c2132;
+  --hero-from: rgba(40, 17, 46, 0.9);
+  --hero-mid: rgba(70, 34, 79, 0.82);
+  --hero-to: rgba(28, 11, 32, 0.94);
+  --hero-glow: rgba(216, 166, 232, 0.16);
+  --canvas-scrim: rgba(19, 14, 22, 0.54);
+  --bg-opacity: 0.88;
+}
+
+/* =============================================================================
+   8. ESPRESSO TWEED — Merriweather + Source Sans 3, oatmeal wool & walnut
+   ============================================================================= */
+:root[data-theme="espresso"] {
+  --bg: #f6f2ec;
+  --fg: #231a14;
+  --card: #fdfbf8;
+  --card-translucent: rgba(253, 251, 248, 0.88);
+  --card-fg: #231a14;
+  --popover: #fdfbf8;
+  --popover-fg: #231a14;
+  --primary: #4a3222;
+  --primary-fg: #faf6f2;
+  --brass: #b07d44;
+  --secondary: #ece5db;
+  --secondary-fg: #30241c;
+  --muted: #efe9e0;
+  --muted-fg: #665549;
+  --accent: #f3ece4;
+  --accent-fg: #4a3222;
+  --destructive: #bc2b2b;
+  --destructive-fg: #ffffff;
+  --border: #dfd6ca;
+  --input: #cfc3b3;
+  --ring: #4a3222;
+  --sidebar: rgba(250, 247, 242, 0.9);
+  --sidebar-fg: #2a2019;
+  --sidebar-border: #e1d8cc;
+  --hero-from: rgba(45, 29, 19, 0.9);
+  --hero-mid: rgba(74, 50, 34, 0.82);
+  --hero-to: rgba(34, 22, 14, 0.94);
+  --hero-glow: rgba(223, 177, 130, 0.2);
+  --theme-font-display: "Merriweather", ui-serif, Georgia, serif;
+  --theme-font-sans: "Source Sans 3", ui-sans-serif, system-ui, sans-serif;
+  --theme-radius-card: 0.75rem;
+  --theme-radius-btn: 0.5rem;
+  --theme-bg-image: url("/themes/espresso-bg.svg");
+  --canvas-scrim: rgba(246, 242, 236, 0.38);
+  --bg-opacity: 0.98;
+}
+
+.dark[data-theme="espresso"] {
+  --bg: #15100c;
+  --fg: #f4eee8;
+  --card: #1f1812;
+  --card-translucent: rgba(31, 24, 18, 0.86);
+  --card-fg: #f4eee8;
+  --popover: #261d16;
+  --popover-fg: #f4eee8;
+  --primary: #dfb182;
+  --primary-fg: #26170b;
+  --brass: #d4a66a;
+  --secondary: #2c221b;
+  --secondary-fg: #eee4da;
+  --muted: #271e17;
+  --muted-fg: #b09e8f;
+  --accent: #38281c;
+  --accent-fg: #edd0b0;
+  --destructive: #f05a5a;
+  --destructive-fg: #ffffff;
+  --border: #382b22;
+  --input: #47372b;
+  --ring: #dfb182;
+  --sidebar: rgba(25, 19, 15, 0.9);
+  --sidebar-fg: #efe6de;
+  --sidebar-border: #30241c;
+  --hero-from: rgba(36, 23, 15, 0.9);
+  --hero-mid: rgba(64, 43, 29, 0.82);
+  --hero-to: rgba(24, 15, 10, 0.94);
+  --hero-glow: rgba(223, 177, 130, 0.16);
+  --canvas-scrim: rgba(21, 16, 12, 0.58);
+  --bg-opacity: 0.86;
+}
+
+/* =============================================================================
+   9. BLUSH ROSEWOOD — Lora + Nunito Sans, organza silk & dusty rosewood
+   ============================================================================= */
+:root[data-theme="rosewood"] {
+  --bg: #faf5f5;
+  --fg: #27191d;
+  --card: #fffefe;
+  --card-translucent: rgba(255, 254, 254, 0.88);
+  --card-fg: #27191d;
+  --popover: #fffefe;
+  --popover-fg: #27191d;
+  --primary: #8c3b4a;
+  --primary-fg: #fffafb;
+  --brass: #b89362;
+  --secondary: #f2e8ea;
+  --secondary-fg: #352126;
+  --muted: #f5ecee;
+  --muted-fg: #70585e;
+  --accent: #f9eef0;
+  --accent-fg: #8c3b4a;
+  --destructive: #c42736;
+  --destructive-fg: #ffffff;
+  --border: #e6d8db;
+  --input: #d7c5c9;
+  --ring: #8c3b4a;
+  --sidebar: rgba(253, 249, 250, 0.9);
+  --sidebar-fg: #2f1f23;
+  --sidebar-border: #e8dcdf;
+  --hero-from: rgba(94, 34, 46, 0.88);
+  --hero-mid: rgba(140, 59, 74, 0.78);
+  --hero-to: rgba(66, 24, 33, 0.92);
+  --hero-glow: rgba(242, 162, 176, 0.22);
+  --theme-font-display: "Lora", ui-serif, Georgia, serif;
+  --theme-font-sans: "Nunito Sans", ui-sans-serif, system-ui, sans-serif;
+  --theme-radius-card: 1.375rem;
+  --theme-radius-btn: 9999px;
+  --theme-bg-image: url("/themes/rosewood-bg.jpg");
+  --canvas-scrim: rgba(250, 245, 245, 0.34);
+  --bg-opacity: 0.98;
+}
+
+.dark[data-theme="rosewood"] {
+  --bg: #181012;
+  --fg: #f7eef0;
+  --card: #22171a;
+  --card-translucent: rgba(34, 23, 26, 0.86);
+  --card-fg: #f7eef0;
+  --popover: #291c20;
+  --popover-fg: #f7eef0;
+  --primary: #f2a2b0;
+  --primary-fg: #2e0e15;
+  --brass: #d9b88c;
+  --secondary: #2e2024;
+  --secondary-fg: #f2e4e7;
+  --muted: #291c20;
+  --muted-fg: #b89ca3;
+  --accent: #3d1d24;
+  --accent-fg: #f8c3cc;
+  --destructive: #f05a68;
+  --destructive-fg: #ffffff;
+  --border: #3a272c;
+  --input: #4a3238;
+  --ring: #f2a2b0;
+  --sidebar: rgba(28, 19, 22, 0.9);
+  --sidebar-fg: #f2e5e8;
+  --sidebar-border: #322126;
+  --hero-from: rgba(68, 23, 33, 0.9);
+  --hero-mid: rgba(108, 43, 56, 0.82);
+  --hero-to: rgba(46, 15, 22, 0.94);
+  --hero-glow: rgba(242, 162, 176, 0.16);
+  --canvas-scrim: rgba(24, 16, 18, 0.54);
+  --bg-opacity: 0.88;
+}
+
+/* =============================================================================
+   10. AEGEAN COBALT — Bricolage Grotesque + Work Sans, Giza cotton & sapphire
+   ============================================================================= */
+:root[data-theme="cobalt"] {
+  --bg: #f2f6fb;
+  --fg: #102033;
+  --card: #ffffff;
+  --card-translucent: rgba(255, 255, 255, 0.89);
+  --card-fg: #102033;
+  --popover: #ffffff;
+  --popover-fg: #102033;
+  --primary: #1b4d96;
+  --primary-fg: #f8fbff;
+  --brass: #b88c3e;
+  --secondary: #e5edf7;
+  --secondary-fg: #172d48;
+  --muted: #eaf0f8;
+  --muted-fg: #4a607a;
+  --accent: #e6effc;
+  --accent-fg: #1b4d96;
+  --destructive: #c02828;
+  --destructive-fg: #ffffff;
+  --border: #d4dfec;
+  --input: #c1cfe0;
+  --ring: #1b4d96;
+  --sidebar: rgba(248, 251, 255, 0.9);
+  --sidebar-fg: #16283e;
+  --sidebar-border: #dae4f0;
+  --hero-from: rgba(15, 44, 89, 0.88);
+  --hero-mid: rgba(27, 77, 150, 0.8);
+  --hero-to: rgba(12, 34, 68, 0.92);
+  --hero-glow: rgba(96, 165, 250, 0.24);
+  --theme-font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --theme-font-sans: "Work Sans", ui-sans-serif, system-ui, sans-serif;
+  --theme-radius-card: 0.875rem;
+  --theme-radius-btn: 0.5rem;
+  --theme-bg-image: url("/themes/cobalt-bg.jpg");
+  --canvas-scrim: rgba(242, 246, 251, 0.4);
+  --bg-opacity: 0.96;
+}
+
+.dark[data-theme="cobalt"] {
+  --bg: #0b121c;
+  --fg: #eef3fa;
+  --card: #111b2a;
+  --card-translucent: rgba(17, 27, 42, 0.86);
+  --card-fg: #eef3fa;
+  --popover: #162235;
+  --popover-fg: #eef3fa;
+  --primary: #60a5fa;
+  --primary-fg: #07192f;
+  --brass: #dbb468;
+  --secondary: #1b293e;
+  --secondary-fg: #e2ebf6;
+  --muted: #162234;
+  --muted-fg: #8da2be;
+  --accent: #142c4d;
+  --accent-fg: #9cc7fd;
+  --destructive: #f05a5a;
+  --destructive-fg: #ffffff;
+  --border: #22334b;
+  --input: #2c415e;
+  --ring: #60a5fa;
+  --sidebar: rgba(14, 22, 34, 0.9);
+  --sidebar-fg: #e4edf8;
+  --sidebar-border: #1e2d42;
+  --hero-from: rgba(12, 34, 68, 0.9);
+  --hero-mid: rgba(23, 62, 118, 0.82);
+  --hero-to: rgba(9, 25, 50, 0.94);
+  --hero-glow: rgba(96, 165, 250, 0.18);
+  --canvas-scrim: rgba(11, 18, 28, 0.56);
+  --bg-opacity: 0.88;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: var(--theme-font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.25s ease, color 0.2s ease;
+    position: relative;
+  }
+
+  /* Fixed bespoke theme background artwork + readability scrim (screen only) */
+  @media screen {
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-image: var(--theme-bg-image);
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: var(--bg-opacity);
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(180deg, var(--canvas-scrim) 0%, var(--canvas-scrim) 100%);
+      pointer-events: none;
+      transition: background 0.25s ease;
+    }
+
+    html[data-bg-image="off"] body::before {
+      opacity: 0;
+    }
+    html[data-bg-image="off"] body::after {
+      background: transparent;
+    }
+  }
+
+  @media print {
+    body::before,
+    body::after {
+      display: none !important;
+      content: none !important;
+    }
+  }
+
+  /* Display font automatically applied to page titles & editorial headings */
+  main h1,
+  .font-theme-display {
+    font-family: var(--theme-font-display);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--input);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--muted-fg);
+  }
+
+  @media (pointer: coarse) {
+    button,
+    a,
+    input,
+    select {
+      min-height: 44px;
+    }
+  }
+}
+
+.atelier-card {
+  background-color: var(--card-translucent);
+  backdrop-filter: blur(12px) saturate(1.15);
+  -webkit-backdrop-filter: blur(12px) saturate(1.15);
+  border-radius: var(--theme-radius-card);
+  box-shadow: 0 2px 6px rgba(15, 23, 22, 0.05), 0 12px 30px -14px rgba(15, 23, 22, 0.1);
+}
+
+.dark .atelier-card {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3), 0 14px 32px -12px rgba(0, 0, 0, 0.55);
+}
+
+/* Distinct surface styles per theme so switching changes the ENTIRE look & feel */
+html[data-surface="wireframe"] .atelier-card {
+  background-color: var(--card-translucent);
+  backdrop-filter: blur(6px);
+  border-width: 1px;
+  border-color: var(--input);
+  box-shadow: none;
+}
+
+html[data-surface="couture"] .atelier-card {
+  box-shadow:
+    inset 0 0 0 1px rgba(176, 138, 68, 0.18),
+    0 12px 34px -14px rgba(40, 16, 24, 0.16);
+}
+
+html[data-surface="glass"] .atelier-card {
+  background-color: rgba(255, 255, 255, 0.68);
+  backdrop-filter: blur(18px) saturate(1.35);
+  -webkit-backdrop-filter: blur(18px) saturate(1.35);
+  border-color: rgba(255, 255, 255, 0.62);
+  box-shadow: 0 14px 36px -14px rgba(24, 18, 16, 0.16);
+}
+
+.dark[data-surface="glass"] .atelier-card {
+  background-color: rgba(24, 18, 20, 0.66);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+html[data-surface="ledger"] .atelier-card {
+  border-top-width: 2px;
+  border-top-color: var(--primary);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06), 0 8px 20px -12px rgba(15, 23, 42, 0.12);
+}
+
+/* Subtle floating chrome utility */
+.atelier-chrome-glass {
+  background-color: var(--sidebar);
+  backdrop-filter: blur(16px) saturate(1.2);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2);
+}
+
+@media print {
+  .atelier-card {
+    background-color: #ffffff !important;
+    backdrop-filter: none !important;
+    box-shadow: none !important;
+    border-width: 1px !important;
+  }
+}
+
+.atelier-btn-radius {
+  border-radius: var(--theme-radius-btn);
+}
+
+.atelier-fade-in {
+  animation: atelierFadeIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes atelierFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atelier-fade-in {
+    animation: none;
+  }
+}
+
+/* Login editorial panel blends real theme artwork beneath rich color scrim */
+.atelier-hero-bg {
+  background-image:
+    radial-gradient(120% 80% at 12% 10%, var(--hero-glow), transparent 55%),
+    radial-gradient(90% 70% at 92% 90%, rgba(212, 178, 106, 0.2), transparent 60%),
+    linear-gradient(155deg, var(--hero-from) 0%, var(--hero-mid) 48%, var(--hero-to) 100%),
+    var(--theme-bg-image);
+  background-size: cover, cover, cover, cover;
+  background-position: center;
+}
